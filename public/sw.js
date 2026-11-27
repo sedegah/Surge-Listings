@@ -10,7 +10,7 @@
  * - Seamless background version upgrades
  */
 
-const CACHE_VERSION = 'surge-pwa-v1.0.12';
+const CACHE_VERSION = 'surge-pwa-v2.0.0';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Core App Shell Resources
@@ -21,12 +21,16 @@ const APP_SHELL = [
   '/login.html',
   '/offline.html',
   '/styles.css',
+  '/portal.css',
   '/notifications.css',
   '/notifications.js',
   '/app.js',
   '/pwa.js',
   '/manifest.json',
   '/icons/icon.svg',
+  '/surge-logo-reversed.svg',
+  '/surge-logo-primary.svg',
+  '/surge-icon.svg',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/icon-maskable-192.png',
