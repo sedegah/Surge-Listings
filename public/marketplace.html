@@ -3,18 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Surge Solutions - Asset Disposition Marketplace</title>
+<title>Surge Listings - Bank Asset Marketplace</title>
 <meta name="description" content="Surge Solutions is the licensed intermediary for bank-repossessed and distressed asset disposition in Ghana. Browse verified listings, complete KYC, and submit purchase offers.">
-<link rel="stylesheet" href="marketplace.css">
-<link rel="stylesheet" href="notifications.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="marketplace.css?v=2.0.0">
+<link rel="stylesheet" href="notifications.css?v=2.0.0">
 <!-- Progressive Web App Metadata & Icons -->
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0B3C75">
+<meta name="theme-color" content="#0B1B3A">
 <meta name="application-name" content="Surge Listings">
 <meta name="apple-mobile-web-app-title" content="Surge Listings">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="msapplication-TileColor" content="#0B3C75">
+<meta name="msapplication-TileColor" content="#0B1B3A">
 <meta name="msapplication-TileImage" content="icons/icon-192.png">
 <link rel="shortcut icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
@@ -25,20 +28,20 @@
 </head>
 <body data-portal="public">
 
-<!-- Redesigned Marketplace Header -->
+<!-- Marketplace header -->
 <header class="hdr">
   <a class="logo" href="#" onclick="PublicMarket.goHome();return false" aria-label="Surge Solutions marketplace home">
-    <img class="lg" src="surge-logo.jpg" alt="Surge Solutions, partners in business growth">
+    <img class="logo-img" src="surge-logo-reversed.svg" alt="Surge Solutions">
     <span class="mk">Marketplace</span>
   </a>
-  <nav id="pub-nav">
+  <nav id="pub-nav" aria-label="Marketplace sections">
     <a data-page="home" class="on" onclick="PublicMarket.goHome()">Buy Assets</a>
     <a data-page="how" onclick="PublicMarket.goHow()">How It Works</a>
     <a data-page="kyc" onclick="PublicMarket.goKyc()">KYC &amp; Verification</a>
     <a data-page="faq" onclick="PublicMarket.goFaq()">FAQ</a>
     <a data-page="contact" onclick="PublicMarket.goContact()">Contact</a>
   </nav>
-  <button class="cta" onclick="PublicMarket.goKyc()">Get verified to buy</button>
+  <button class="cta" type="button" onclick="PublicMarket.goKyc()">Get verified to buy</button>
 </header>
 
 <!-- Main App Container -->
@@ -58,8 +61,8 @@
   </div>
 </div>
 
-<script src="notifications.js"></script>
-<script src="app.js"></script>
-<script src="pwa.js"></script>
+<script src="notifications.js?v=2.0.0"></script>
+<script src="app.js?v=2.0.0"></script>
+<script src="pwa.js?v=2.0.0"></script>
 </body>
 </html>

@@ -1477,19 +1477,16 @@ const UI = {
 
   renderVerificationScreen(portal = 'bank') {
     const isBank = portal === 'bank';
-    const envLabel = isBank ? 'BANK PORTAL' : 'SURGE ADMIN';
-    const subtitle = isBank ? 'Authenticating secure banking workspace' : 'Authenticating administrative console';
+    const envLabel = isBank ? 'Bank Portal' : 'Surge Admin';
     return `
-      <div class="auth-dialog-card">
-        <div class="auth-dialog-header">
-          <span class="auth-dialog-brand"><span class="sq"></span>Surge Solutions</span>
-          <span class="auth-dialog-env">${envLabel}</span>
+      <div class="boot-brand"><img src="surge-logo-reversed.svg" alt="Surge Solutions"></div>
+      <div class="boot-center">
+        <img class="boot-mark" src="surge-icon.svg" alt="">
+        <div class="boot-copy">
+          <div class="boot-title">Loading your portal.</div>
+          <div class="boot-sub">Please wait · ${envLabel}</div>
         </div>
-        <div class="auth-dialog-body">
-          <div class="auth-spinner"></div>
-          <div class="auth-title">Verifying session…</div>
-          <div class="auth-subtitle">${subtitle}</div>
-        </div>
+        <div class="boot-bar" aria-hidden="true"><span></span></div>
       </div>
     `;
   },
@@ -7403,6 +7400,12 @@ const PublicMarket = {
   goFaq() { this.go('faq'); },
   goContact() { this.go('contact'); },
 
+  scrollToBuy(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const target = document.getElementById('buy');
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  },
+
   toast(m) {
     if (typeof UI !== 'undefined' && UI.toast) {
       UI.toast(m, 'info');
@@ -7569,18 +7572,25 @@ const PublicMarket = {
       ? `<img src="${UI.escapeHtml(a.primaryImage)}" alt="${UI.escapeHtml(title)}" loading="lazy">`
       : this.icons.ph;
 
+    const seller = a.bankName || a.bank_name || a.seller || 'Partner bank';
+
     return `
       <article class="card" tabindex="0" role="link" onclick="PublicMarket.openDetail('${a.id}')" onkeydown="if(event.key==='Enter')PublicMarket.openDetail('${a.id}')">
         <div class="img">
           ${imgHtml}
           <span class="ref">${UI.escapeHtml(a.ref || 'SRG-' + a.id)}</span>
+          <span class="badge-verified">Verified</span>
         </div>
         <div class="body">
           <div class="cat">${UI.escapeHtml(cat)}</div>
           <h3>${UI.escapeHtml(title)}</h3>
           <p class="loc">${this.icons.pin}${UI.escapeHtml(loc)}</p>
+          <p class="loc seller">Seller: ${UI.escapeHtml(seller)}</p>
           ${facts.length ? `<div class="facts">${facts.map(f => `<span>${UI.escapeHtml(f)}</span>`).join('')}</div>` : ''}
-          <div class="price ${isPoa ? 'poa' : ''}">${priceFormatted}</div>
+          <div class="card-foot">
+            <span class="price ${isPoa ? 'poa' : ''}">${priceFormatted}</span>
+            <button class="view-btn" type="button" onclick="event.stopPropagation();PublicMarket.openDetail('${a.id}')">View →</button>
+          </div>
         </div>
       </article>
     `;
@@ -7761,6 +7771,14 @@ const PublicMarket = {
     const title = a.assetType || a.title || 'Bank Repossessed Asset';
     const loc = a.publicLocation || [a.town, a.region].filter(Boolean).join(', ') || 'Greater Accra';
 
+    const facts = [
+      a.beds ? a.beds + ' bed' : '',
+      a.baths ? a.baths + ' bath' : '',
+      a.occupancyStatus || '',
+      a.landGuardRisk ? 'Land guard risk: ' + a.landGuardRisk : '',
+      a.category || a.category_code || ''
+    ].filter(Boolean);
+
     let galHtml = '';
     if (this.detailImagesLoading) {
       galHtml = `
@@ -7803,40 +7821,47 @@ const PublicMarket = {
       `;
     }
 
+    const seller = a.bankName || a.bank_name || a.seller || 'Partner bank';
+
     return `
-      <div class="page">
+      <main class="page" style="padding-top:28px">
         <div class="back">
-          <button class="btn" type="button" onclick="PublicMarket.closeDetail()">← Back</button>
-          <h1>${UI.escapeHtml(title)}</h1>
-          <span class="live">Live</span>
+          <button class="btn sm" type="button" onclick="PublicMarket.closeDetail()">← All assets</button>
+          <div class="kicker" style="margin:0">Listing / ${UI.escapeHtml(a.ref || 'SRG-' + a.id)}</div>
         </div>
-        <div class="dgrid">
+
+        <section class="dgrid">
           ${galHtml}
           <div class="side">
-            <div class="box">
-              <div class="k">${UI.escapeHtml(cat)} · ${UI.escapeHtml(title)}</div>
-              <div class="big">${priceFormatted}</div>
-              <p>${UI.escapeHtml(a.description || 'Verified bank-repossessed asset. Complete legal, title, and valuation clearance confirmed.')}</p>
-              <table>
-                <tr><th>Reference</th><td>${UI.escapeHtml(a.ref || 'SRG-' + a.id)}</td></tr>
-                <tr><th>Location</th><td>${UI.escapeHtml(loc)}</td></tr>
-                <tr><th>Region</th><td>${UI.escapeHtml(a.region || 'Greater Accra')}</td></tr>
-                ${a.district ? `<tr><th>District</th><td>${UI.escapeHtml(a.district)}</td></tr>` : ''}
-                ${a.occupancyStatus ? `<tr><th>Occupancy</th><td>${UI.escapeHtml(a.occupancyStatus)}</td></tr>` : ''}
-                ${a.beds ? `<tr><th>Bedrooms</th><td>${a.beds}</td></tr>` : ''}
-                ${a.baths ? `<tr><th>Bathrooms</th><td>${a.baths}</td></tr>` : ''}
-                ${a.landGuardRisk ? `<tr><th>Land Guard Risk</th><td>${UI.escapeHtml(a.landGuardRisk)}</td></tr>` : ''}
-                <tr><th>Title Status</th><td><span style="color:#1E7B34;font-weight:600">Verified Clear Title</span></td></tr>
-              </table>
+            <div>
+              <span class="badge-verified">Verified</span>
+              <h1 class="detail-title">${UI.escapeHtml(title)}</h1>
             </div>
-            <div class="box col">
-              <button class="btn p" type="button" onclick="PublicMarket.enquiry('${a.id}')">Submit enquiry</button>
-              <button class="btn" type="button" onclick="PublicMarket.requestViewing('${a.id}')">Request viewing</button>
-              <button class="btn" type="button" onclick="PublicMarket.submitOffer('${a.id}')">Submit formal offer</button>
+            <div class="big" style="margin:0">${priceFormatted}</div>
+            <div class="spec">
+              <div class="spec-row"><span>Seller</span><span>${UI.escapeHtml(seller)}</span></div>
+              <div class="spec-row"><span>Location</span><span>${UI.escapeHtml(loc)}</span></div>
+              <div class="spec-row"><span>Region</span><span>${UI.escapeHtml(a.region || 'Greater Accra')}</span></div>
+              ${a.district ? `<div class="spec-row"><span>District</span><span>${UI.escapeHtml(a.district)}</span></div>` : ''}
+              ${a.occupancyStatus ? `<div class="spec-row"><span>Occupancy</span><span>${UI.escapeHtml(a.occupancyStatus)}</span></div>` : ''}
+              ${a.beds ? `<div class="spec-row"><span>Bedrooms</span><span>${a.beds}</span></div>` : ''}
+              ${a.baths ? `<div class="spec-row"><span>Bathrooms</span><span>${a.baths}</span></div>` : ''}
+              <div class="spec-row"><span>Legal and title</span><span>Checked before listing</span></div>
+            </div>
+            <div class="col">
+              <button class="btn p lg" type="button" onclick="PublicMarket.submitOffer('${a.id}')">Get verified to make an offer →</button>
+              <button class="btn lg" type="button" onclick="PublicMarket.requestViewing('${a.id}')">Book a viewing</button>
+              <button class="btn" type="button" onclick="PublicMarket.enquiry('${a.id}')">Send an enquiry</button>
             </div>
           </div>
-        </div>
-      </div>
+        </section>
+
+        <section class="sec" style="max-width:860px">
+          <h2>About this asset</h2>
+          <p class="sub">${UI.escapeHtml(a.description || 'Verified bank-repossessed asset. Legal, title and valuation clearance confirmed before listing.')}</p>
+          ${facts.length ? `<div class="facts" style="display:flex;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--muted)">${facts.map(f => `<span class="badge">${UI.escapeHtml(f)}</span>`).join('')}</div>` : ''}
+        </section>
+      </main>
       ${this.renderFooter()}
     `;
   },
@@ -8146,8 +8171,13 @@ const PublicMarket = {
 
     return `
       <section class="hero">
-        <h1>Bank-repossessed property in Ghana, checked before it is listed</h1>
-        <p>Every property is verified, genuine, and ready for sale. Explore available listings, book a visit with our team, and make an offer directly.</p>
+        <div class="kicker on-dark">Licensed intermediary · Ghana</div>
+        <h1>Bank assets.<br><span class="sig">Verified.</span><br>Ready to buy.</h1>
+        <p>Browse verified bank-repossessed and distressed assets, complete KYC, and submit purchase offers, all in one place.</p>
+        <div class="hero-actions">
+          <button class="btn lg p" type="button" onclick="PublicMarket.goKyc()">Get verified to buy →</button>
+          <a class="btn lg ghost-dark" href="#buy" onclick="PublicMarket.scrollToBuy(event)">Browse listings</a>
+        </div>
         <div class="trust" role="list" aria-label="How Surge Solutions protects every transaction">
           <div class="trust-item" role="listitem">
             <span class="trust-k">Reviewed</span>
@@ -8165,7 +8195,7 @@ const PublicMarket = {
       </section>
 
       <div class="main">
-        <div class="search" role="search">
+        <div class="search" role="search" style="margin-top:32px">
           <label class="fld">
             <span>Search</span>
             <input type="search" value="${UI.escapeHtml(S.q)}" placeholder="Reference, town or property type" oninput="PublicMarket.setSearchQuery(this.value)">
@@ -8174,9 +8204,37 @@ const PublicMarket = {
           ${UI.ddField('price', 'Price (GH₵)', S.price, Object.entries(this.BANDS).map(([k, v]) => [k, v[0]]))}
         </div>
 
-        <div class="chips" id="chips">${this.renderChips()}</div>
-        <div id="results">${this.renderResults()}</div>
+        <section class="steps3" style="padding:48px 0 8px" aria-label="How Surge works">
+          <div class="step3 sig">
+            <div class="n">01</div>
+            <h3>Browse</h3>
+            <p>Every listing is checked before it goes live.</p>
+          </div>
+          <div class="step3">
+            <div class="n">02</div>
+            <h3>Verify</h3>
+            <p>Complete KYC once to unlock offers.</p>
+          </div>
+          <div class="step3">
+            <div class="n">03</div>
+            <h3>Offer</h3>
+            <p>Submit your purchase offer straight to Surge.</p>
+          </div>
+        </section>
+
+        <div id="buy" class="sec" style="border-top:0;padding-top:24px">
+          <div class="chips" id="chips">${this.renderChips()}</div>
+          <div id="results">${this.renderResults()}</div>
+        </div>
       </div>
+
+      <section class="band" id="kyc">
+        <div class="band-copy">
+          <h2>Verified buyers move first.</h2>
+          <p>Complete KYC once to unlock viewings, offers and the full asset record.</p>
+        </div>
+        <button class="btn lg" type="button" onclick="PublicMarket.goKyc()">Start KYC →</button>
+      </section>
       ${this.renderFooter()}
     `;
   },
@@ -8205,7 +8263,8 @@ const PublicMarket = {
 
     return `
       <section class="phero">
-        <h1>How buying a bank-held asset works</h1>
+        <div class="kicker">How it works</div>
+        <h1>Five stages.<br>One record.</h1>
         <p>Surge Solutions is the licensed disposition intermediary for commercial banks in Ghana. Five stages take you from browsing to a registered title.</p>
       </section>
       <div class="strip">
@@ -8222,11 +8281,11 @@ const PublicMarket = {
         <ol class="steps">
           ${st.map((x, i) => `
             <li class="step">
-              <div class="n">${i + 1}</div>
+              <div class="n">${String(i + 1).padStart(2, '0')}</div>
               <div>
                 <h3>${x[0]}</h3>
                 <p>${x[1]}</p>
-                <div class="safe"><b>Safeguard:</b> ${x[2]}</div>
+                <div class="safe"><b>Safeguard</b>${x[2]}</div>
               </div>
             </li>
           `).join('')}
@@ -8234,8 +8293,7 @@ const PublicMarket = {
       </div>
       <div class="sec">
         <h2>What you get</h2>
-        <p class="sub">&nbsp;</p>
-        <div class="feat" style="margin-top:-14px">
+        <div class="feat" style="margin-top:4px">
           ${ft.map(x => `<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}
         </div>
       </div>
@@ -8256,7 +8314,6 @@ const PublicMarket = {
           <button class="btn" type="button" onclick="PublicMarket.goContact()">Speak with an asset officer</button>
         </div>
       </div>
-      <div style="height:32px"></div>
       ${this.renderFooter()}
     `;
   },
@@ -8272,8 +8329,9 @@ const PublicMarket = {
 
     return `
       <section class="phero">
-        <h1>Buyer KYC and identity verification</h1>
-        <p>Under the Anti-Money Laundering Act, 2020 (Act 1044), buyers complete due diligence before booking a supervised viewing or submitting an offer.</p>
+        <div class="kicker">KYC &amp; verification</div>
+        <h1>Get<br>verified.</h1>
+        <p>Only buyers who pass KYC can make an offer. Under the Anti-Money Laundering Act, 2020 (Act 1044), due diligence is completed before any supervised viewing or offer.</p>
       </section>
       <div class="strip three">
         <div class="in">
@@ -8386,7 +8444,8 @@ const PublicMarket = {
   renderFaq() {
     return `
       <section class="phero">
-        <h1>Frequently asked questions</h1>
+        <div class="kicker">FAQ</div>
+        <h1>Questions,<br>answered.</h1>
         <p>Answers on title, pricing, viewings and buying from abroad.</p>
       </section>
       <div class="sec">
@@ -8454,7 +8513,8 @@ const PublicMarket = {
     const opt = a => a.map(x => `<option>${x}</option>`).join('');
     return `
       <section class="phero">
-        <h1>Contact Surge Solutions</h1>
+        <div class="kicker">Contact</div>
+        <h1>Talk to<br>Surge.</h1>
         <p>Send your enquiry to the asset desk. A recovery specialist will review it and get back to you.</p>
       </section>
       <div class="strip three">
@@ -8576,7 +8636,7 @@ const PublicMarket = {
       <footer class="ft">
         <div class="in">
           <div>
-            <img class="lg" src="surge-logo.jpg" alt="Surge Solutions, partners in business growth">
+            <img class="lg" src="surge-logo-reversed.svg" alt="Surge Solutions">
             <p>Licensed intermediary for bank-repossessed and distressed asset disposition in Ghana.</p>
             <p>All listings are managed by Surge Solutions.</p>
           </div>

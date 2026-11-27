@@ -6,19 +6,23 @@
 <title>Surge Solutions - Bank Partner Portal</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Surge Solutions Bank Portal - Multi-tenant loan recovery and asset management platform for Ghanaian financial institutions.">
-<link rel="stylesheet" href="styles.css?v=1.0.2">
-<link rel="stylesheet" href="notifications.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=2.0.0">
+  <link rel="stylesheet" href="portal.css?v=2.0.0">
+<link rel="stylesheet" href="notifications.css?v=2.0.0">
 <style>
 body[data-portal="bank"]:not(.auth-ready) > :not(#portal-auth-status) { visibility: hidden; }
 </style>
 <!-- Progressive Web App Metadata & Icons -->
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0B3C75">
+<meta name="theme-color" content="#0B1B3A">
 <meta name="application-name" content="Surge Listings">
 <meta name="apple-mobile-web-app-title" content="Surge Listings">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="msapplication-TileColor" content="#0B3C75">
+<meta name="msapplication-TileColor" content="#0B1B3A">
 <meta name="msapplication-TileImage" content="icons/icon-192.png">
 <link rel="shortcut icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
@@ -28,24 +32,23 @@ body[data-portal="bank"]:not(.auth-ready) > :not(#portal-auth-status) { visibili
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
 </head>
 <body data-portal="bank">
-<div id="portal-auth-status" role="status" aria-live="polite" aria-label="Verifying session">
-  <div class="auth-dialog-card">
-    <div class="auth-dialog-header">
-      <span class="auth-dialog-brand"><span class="sq"></span>Surge Solutions</span>
-      <span class="auth-dialog-env">BANK PORTAL</span>
-    </div>
-    <div class="auth-dialog-body">
-      <div class="auth-spinner"></div>
-      <div class="auth-title">Verifying session…</div>
-      <div class="auth-subtitle">Authenticating secure banking workspace</div>
+<div id="portal-auth-status" class="boot-screen" role="status" aria-live="polite" aria-label="Loading portal">
+    <div class="boot-brand"><img src="surge-logo-reversed.svg" alt="Surge Solutions"></div>
+    <div class="boot-center">
+      <img class="boot-mark" src="surge-icon.svg" alt="">
+      <div class="boot-copy">
+        <div class="boot-title">Loading your portal.</div>
+        <div class="boot-sub">Please wait · Bank Portal</div>
+      </div>
+      <div class="boot-bar" aria-hidden="true"><span></span></div>
     </div>
   </div>
-</div>
-<nav class="switcher">
-  <span class="brandmark">SURGE <span>&#9632;</span></span>
+
+  <nav class="switcher">
+  <span class="brandmark"><img src="surge-logo-reversed.svg" alt="Surge Solutions"></span>
   <button data-app="bank" class="active">Bank Portal</button>
-  <a href="admin.html" id="admin-portal-link" class="switcher-link" hidden style="color:#C8C8C8;padding:5px 12px;font-size:12px">Surge Admin</a>
-  <a href="marketplace.html" class="switcher-link" style="color:#C8C8C8;padding:5px 12px;font-size:12px">Marketplace</a>
+  <a href="admin.html" id="admin-portal-link" class="switcher-link" hidden>Surge Admin</a>
+  <a href="marketplace.html" class="switcher-link">Marketplace</a>
   <button class="switcher-signout" type="button" onclick="Auth.logout()" aria-label="Sign out">
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>
     <span>Sign out</span>

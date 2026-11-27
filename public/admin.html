@@ -10,9 +10,10 @@
     content="Surge Solutions Super Administrator Portal · Platform oversight, 5-gate publish readiness verification, legal holds, bank partner management, and audit records.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=1.0.3">
-  <link rel="stylesheet" href="notifications.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=2.0.0">
+  <link rel="stylesheet" href="portal.css?v=2.0.0">
+  <link rel="stylesheet" href="notifications.css?v=2.0.0">
   <style>
     body[data-portal="admin"]:not(.auth-ready)> :not(#portal-auth-status) {
       visibility: hidden;
@@ -20,12 +21,12 @@
   </style>
   <!-- Progressive Web App Metadata & Icons -->
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0B3C75">
+  <meta name="theme-color" content="#0B1B3A">
   <meta name="application-name" content="Surge Listings">
   <meta name="apple-mobile-web-app-title" content="Surge Listings">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="msapplication-TileColor" content="#0B3C75">
+  <meta name="msapplication-TileColor" content="#0B1B3A">
   <meta name="msapplication-TileImage" content="icons/icon-192.png">
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
@@ -36,25 +37,23 @@
 </head>
 
 <body data-portal="admin">
-  <div id="portal-auth-status" role="status" aria-live="polite" aria-label="Verifying session">
-    <div class="auth-dialog-card">
-      <div class="auth-dialog-header">
-        <span class="auth-dialog-brand"><span class="sq"></span>Surge Solutions</span>
-        <span class="auth-dialog-env">SURGE ADMIN</span>
+  <div id="portal-auth-status" class="boot-screen" role="status" aria-live="polite" aria-label="Loading portal">
+    <div class="boot-brand"><img src="surge-logo-reversed.svg" alt="Surge Solutions"></div>
+    <div class="boot-center">
+      <img class="boot-mark" src="surge-icon.svg" alt="">
+      <div class="boot-copy">
+        <div class="boot-title">Loading your portal.</div>
+        <div class="boot-sub">Please wait · Surge Admin</div>
       </div>
-      <div class="auth-dialog-body">
-        <div class="auth-spinner"></div>
-        <div class="auth-title">Verifying session…</div>
-        <div class="auth-subtitle">Authenticating administrative console</div>
-      </div>
+      <div class="boot-bar" aria-hidden="true"><span></span></div>
     </div>
   </div>
+
   <nav class="switcher">
-    <span class="brandmark">SURGE <span>&#9632;</span></span>
-    <a href="bank.html" class="switcher-link" style="color:#C8C8C8;padding:5px 12px;font-size:12px">Bank Portal</a>
+    <span class="brandmark"><img src="surge-logo-reversed.svg" alt="Surge Solutions"></span>
+    <a href="bank.html" class="switcher-link">Bank Portal</a>
     <button data-app="admin" class="active">Surge Admin</button>
-    <a href="marketplace.html" class="switcher-link"
-      style="color:#C8C8C8;padding:5px 12px;font-size:12px">Marketplace</a>
+    <a href="marketplace.html" class="switcher-link">Marketplace</a>
     <button class="switcher-signout" type="button" onclick="Auth.logout()" aria-label="Sign out">
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M10 17l5-5-5-5" />
