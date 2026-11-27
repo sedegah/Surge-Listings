@@ -609,3 +609,94 @@ table.grid td .sub{font-size:10.5px;color:var(--muted);margin-top:2px}
   .kpis{grid-template-columns:1fr 1fr}
   .page-head h1{font-size:26.5px}
 }
+
+/* ============================================================
+   DENSITY PASS
+   Compact the portal chrome and data surfaces back to the
+   proportions of the legacy system UI (13px base, 26px rows,
+   ~52px bars) while keeping the new visual language.
+   ============================================================ */
+body{font-size:13px}
+.switcher{height:52px}
+.switcher .brandmark img{height:24px}
+.switcher button,.switcher a,.switcher a:link,.switcher a:visited{min-height:36px;padding:7px 12px;font-size:13px}
+.switcher .switcher-signout,.switcher .switcher-signout:link,.switcher .switcher-signout:visited{min-height:32px;padding:5px 12px;font-size:12px}
+.viewport{top:54px}
+.window{height:calc(100vh - 54px)}
+.appbar{min-height:52px;padding:6px 24px;gap:12px}
+.appbar-title{font-size:15px}
+.appbar-tag{font-size:9px;padding:5px 8px}
+.appbar-meta{gap:8px}
+.tbtn{min-height:30px;padding:5px 10px;font-size:12px;gap:6px}
+.tbtn .ico{width:13px;height:13px}
+.env-chip{font-size:9px;padding:6px 9px}
+.branch-pick>span{font-size:9px}
+.branch-pick select{min-height:30px;font-size:12px;padding:0 8px}
+.navpane{width:224px;flex:0 0 224px;padding:14px 0}
+.navpane::before{font-size:9px;padding:0 18px 12px}
+.navitem{padding:8px 18px;gap:10px;font-size:13px}
+.navitem::before{font-size:9.5px;min-width:16px}
+.navitem .count{font-size:9.5px;padding:2px 6px}
+.doctabs-wrap{padding:6px 24px 0}
+.doctor-wrap,.doctabs{min-height:32px}
+.dtab{height:32px;padding:0 8px 0 10px;font-size:10px;gap:7px;max-width:240px}
+.dtab .x{width:18px;height:18px;flex:0 0 18px}
+.doctabs-nav-btn{width:28px;height:28px}
+.work{padding:20px 24px 32px}
+.page-head{margin:0 0 14px;padding-bottom:10px}
+.page-head h1{font-size:26px}
+.page-head .crumb{font-size:9.5px}
+.btn{min-height:30px;padding:5px 11px;font-size:12px;gap:6px}
+.btn.small{min-height:24px;padding:3px 8px;font-size:11.5px}
+.kpis{gap:10px;margin-bottom:14px}
+.kpi{padding:10px 12px;border-top-width:5px}
+.kpi .k{font-size:9.5px;margin-bottom:5px}
+.kpi .v{font-size:24px}
+.kpi .d{font-size:11.5px;margin-top:5px}
+.group,.gridwrap{margin-bottom:14px}
+.group .caption{padding:7px 12px;font-size:9.5px}
+.group .body{padding:12px}
+.gridtoolbar{padding:8px 12px}
+.searchbox{height:30px}
+table.grid th{padding:7px 10px;font-size:9.5px}
+table.grid td{padding:7px 10px;font-size:12.5px}
+table.grid td .ref,td.ref{font-size:11px}
+.badge{font-size:9px;padding:2px 6px;letter-spacing:.08em}
+.field{grid-template-columns:150px 1fr;gap:8px;margin-bottom:9px}
+.field .lbl{font-size:9.5px;padding-top:7px}
+.field .ctl input,.field .ctl select,.field .ctl textarea{min-height:30px;padding:6px 9px;font-size:12.5px}
+.field .ctl textarea{min-height:70px}
+.banner{padding:8px 12px;font-size:12px}
+.tab-inner{padding:8px 12px;font-size:12.5px}
+.tab-inner .pill{font-size:9.5px}
+.statusbar{height:26px;font-size:9.5px}
+.timeline li{padding:0 0 12px 18px}
+.timeline li .tl-what{font-size:12.5px !important}
+.timeline li .tl-what>div{font-size:11.5px !important}
+.timeline li .tl-when,.timeline li .tl-who{font-size:9px !important}
+.timeline li .dot{top:6px}
+.kv-row{padding:7px 0}
+.kv-row .kv-k{font-size:9.5px}
+.kv-row .kv-v{font-size:12.5px}
+.detailhead{padding:8px 12px}
+.detailhead .ref,.detailhead .title{font-size:12.5px}
+.detailbody{padding:12px}
+.empty-state{padding:28px 16px}
+.empty-state h3{font-size:18px}
+.boot-title{font-size:clamp(28px,3vw,44px)}
+.audit-entry{font-size:12.5px;padding:9px 0}
+.readiness-list li{font-size:12.5px;padding:8px 0}
+.gate-item{padding:10px}
+.upload-zone{padding:20px}
+
+/* Final density refinements */
+.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.gridtoolbar strong{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--navy);font-weight:700;
+}
+.dtab{font-size:11px}
+.statusbar{font-size:10px}
+.group .caption strong,.group .caption b{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+}
