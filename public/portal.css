@@ -204,12 +204,14 @@ h1,h2,h3,h4{letter-spacing:-.03em}
   background:#fff;
   border-bottom:2px solid var(--navy);
   padding:10px var(--pad) 0;
+  height:auto;min-height:0;
   display:flex;align-items:flex-end;gap:8px;
 }
 .doctabs{
   flex:1 1 auto;
   display:flex;align-items:flex-end;gap:6px;
   padding:0;background:#fff;
+  height:auto;min-height:44px;
   overflow-x:auto;overflow-y:hidden;
   scrollbar-width:none;
 }
@@ -450,9 +452,50 @@ table.grid td .sub{font-size:12px;color:var(--muted);margin-top:2px}
 .kv-row .kv-k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .kv-row .kv-v{font-size:14px;font-weight:600;color:var(--ink)}
 .audit-entry{padding:12px 0;font-size:13.5px}
-.timeline li{padding:12px 0}
-.timeline .tl-what{font-size:14px}
-.timeline .tl-when,.timeline .tl-who{font-size:12px;color:var(--muted)}
+.timeline li{padding:0 0 18px 24px}
+
+/* Timeline / activity feed */
+.timeline{margin:0;padding:0;list-style:none;position:relative}
+.timeline::before{
+  content:"";position:absolute;left:3px;top:8px;bottom:8px;width:2px;
+  background:var(--line-soft);
+}
+.timeline li{
+  position:relative;
+  border-left:0;
+  margin-left:0;
+}
+.timeline li:last-child{padding-bottom:0}
+.timeline li .dot{
+  position:absolute;left:-5px;top:7px;
+  width:8px;height:8px;border-radius:0;
+  background:var(--navy);border:0;
+  box-shadow:0 0 0 5px #fff;
+}
+.timeline li .dot.green{background:#1B6B3A}
+.timeline li .dot.red{background:var(--accent)}
+.timeline li .dot.amber{background:var(--warning)}
+.timeline li .tl-when{
+  margin:0 0 5px !important;
+  font-family:var(--mono);font-size:10px !important;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);
+}
+.timeline li .tl-what{margin:0;font-size:14.5px !important;line-height:1.4;color:var(--ink)}
+.timeline li .tl-what b{font-weight:700;letter-spacing:-.01em}
+.timeline li .tl-what .ref{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;
+  background:var(--paper-2);color:var(--navy);padding:2px 6px;
+}
+.timeline li .tl-what>div{
+  margin-top:6px !important;
+  font-size:13px !important;line-height:1.45 !important;
+  color:var(--muted) !important;
+}
+.timeline li .tl-who{
+  margin-top:7px;
+  font-family:var(--mono);font-size:10px !important;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:500;
+}
 .readiness-list li{padding:10px 0;font-size:14px}
 .gate-item{border:2px solid var(--line-soft);padding:14px;margin-bottom:10px}
 .gate-header{font-size:14px;font-weight:700}
