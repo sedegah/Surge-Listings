@@ -6,9 +6,9 @@
 <title>Surge Listings · Connection Unavailable</title>
 <style>
   :root{
-    --navy:#0B1B3A; --navy-2:#11254D; --navy-3:#34476E;
-    --accent:#D91B2A; --ink:#0B1B3A; --muted:#4A5878;
-    --pale:#EAF0FA; --pale-2:#9FB0D0;
+    --navy:#0B3C75; --navy-2:#092F5C; --navy-3:#2C5C96;
+    --accent:#B3262E; --ink:#1F1F1F; --muted:#5A5A5A;
+    --pale:#EEF3F9; --pale-2:#8FBBEA;
     --sans:'Space Grotesk','Segoe UI',Arial,sans-serif;
     --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
   }
@@ -51,7 +51,7 @@
     font:700 19px/1 var(--sans);padding:17px 32px;min-height:54px;cursor:pointer;
     display:inline-flex;align-items:center;gap:10px;
   }
-  .retry:hover:not(:disabled){background:#B51422}
+  .retry:hover:not(:disabled){background:#8C1D24}
   .retry:disabled{opacity:.75;cursor:not-allowed}
   .spinner{
     display:inline-block;width:18px;height:18px;border:2px solid rgba(255,255,255,.4);
@@ -66,7 +66,7 @@
     text-transform:uppercase;color:var(--muted);
   }
   .dot{width:10px;height:10px;background:var(--accent);display:inline-block}
-  .dot.online{background:#1B6B3A}
+  .dot.online{background:#1E7B34}
   footer{
     border-top:2px solid var(--navy);padding:14px 40px;
     display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
@@ -86,7 +86,7 @@
 <body>
 
 <header class="topbar">
-  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#D91B2A"></rect><polygon points="12,52 32,10 52,52 32,38" fill="#FFFFFF"></polygon></svg>
+  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#B3262E"></rect><polygon points="12,52 32,10 52,52 32,38" fill="#FFFFFF"></polygon></svg>
   <span class="word">SURGE</span><span class="sub">Solutions</span>
   <span class="env">Desktop · Offline</span>
 </header>
@@ -109,9 +109,9 @@
 
   <div class="art" aria-hidden="true">
     <svg viewBox="0 0 64 64" role="presentation">
-      <rect width="64" height="64" fill="#EAF0FA"></rect>
-      <polygon points="12,52 32,10 52,52 32,38" fill="none" stroke="#9FB0D0" stroke-width="2" stroke-dasharray="4 3"></polygon>
-      <line x1="8" y1="56" x2="56" y2="8" stroke="#0B1B3A" stroke-width="3"></line>
+      <rect width="64" height="64" fill="#EEF3F9"></rect>
+      <polygon points="12,52 32,10 52,52 32,38" fill="none" stroke="#8FBBEA" stroke-width="2" stroke-dasharray="4 3"></polygon>
+      <line x1="8" y1="56" x2="56" y2="8" stroke="#0B3C75" stroke-width="3"></line>
     </svg>
   </div>
 </main>

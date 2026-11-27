@@ -4068,23 +4068,32 @@ const BankPortal = {
       const asset = Store.getAsset(l.assetId) || Store.getAssetByRef(l.assetRef);
       const rawRef = l.ref || l.id || '';
       const displayRef = rawRef.startsWith('lead-') ? 'LD-' + rawRef.slice(-6) : rawRef;
+      const assetTitle = asset ? (asset.assetType || asset.title || '') : '';
       return `<tr>
-        <td class="ref" title="${UI.escapeHtml(l.id || '')}"><b>${UI.escapeHtml(displayRef || 'ENQ')}</b></td>
+        <td class="ref nowrap"><b>${UI.escapeHtml(displayRef || 'ENQ')}</b></td>
         <td>
-          <b>${UI.escapeHtml(l.assetRef || 'Asset')}</b>
-          ${asset ? `<button class="btn small" style="margin-left:6px" onclick="AdminPortal.openAsset('${asset.id}')">View</button>` : ''}
+          ${asset
+            ? `<button class="linkref" type="button" onclick="AdminPortal.openAsset('${asset.id}')" title="Open asset record">${UI.escapeHtml(l.assetRef || asset.ref || 'Asset')}</button>`
+            : `<b>${UI.escapeHtml(l.assetRef || 'Asset')}</b>`}
+          ${assetTitle ? `<span class="sub">${UI.escapeHtml(assetTitle)}</span>` : ''}
         </td>
         <td><b>${UI.escapeHtml(l.name || 'Anonymous')}</b></td>
         <td>
-          ${l.phone ? `<a href="tel:${UI.escapeHtml(l.phone)}" style="font-weight:600">${UI.escapeHtml(l.phone)}</a>` : '<span style="color:var(--text-2)">-</span>'}
-          ${l.email ? `<br><a href="mailto:${UI.escapeHtml(l.email)}" style="font-size:11px;color:var(--text-2)">${UI.escapeHtml(l.email)}</a>` : ''}
+          ${l.phone ? `<a class="cell-link" href="tel:${UI.escapeHtml(l.phone)}">${UI.escapeHtml(l.phone)}</a>` : '<span class="sub">No phone number</span>'}
+          ${l.email ? `<span class="sub"><a href="mailto:${UI.escapeHtml(l.email)}">${UI.escapeHtml(l.email)}</a></span>` : ''}
         </td>
-        <td style="max-width:320px">${UI.escapeHtml(l.notes || 'General enquiry')}</td>
-        <td>${UI.fmtDateShort(l.createdAt)}</td>
+        <td class="cell-msg">${UI.escapeHtml(l.notes || 'General enquiry')}</td>
+        <td class="nowrap">${UI.fmtDateShort(l.createdAt)}</td>
         <td>${UI.badge(l.status || 'New')}</td>
-        <td style="text-align:right;white-space:nowrap">
-          ${l.status === 'New' ? `<button class="btn small primary" onclick="AdminPortal.markLeadContacted('${l.id}')">Mark Contacted</button>` : '<span style="font-size:11px;color:var(--text-2);margin-right:6px">Processed</span>'}
-          <button class="btn small danger" style="margin-left:6px" onclick="AdminPortal.deleteLead('${l.id}')" title="Delete enquiry">Delete</button>
+        <td>
+          <div class="row-actions">
+            ${l.status === 'New'
+              ? `<button class="btn small primary" type="button" onclick="AdminPortal.markLeadContacted('${l.id}')" title="Mark as contacted">Contact</button>`
+              : '<span class="row-done">Processed</span>'}
+            <button class="btn small icon danger-ghost" type="button" onclick="AdminPortal.deleteLead('${l.id}')" title="Delete enquiry" aria-label="Delete enquiry">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg>
+            </button>
+          </div>
         </td>
       </tr>`;
     }).join('');
@@ -4104,120 +4113,158 @@ const BankPortal = {
         ghanaCard = gcMatch[1];
         notes = notes.replace(/Ghana Card:\s*[A-Z0-9-]+\s*·?\s*/i, '');
       }
-      const phoneMatch = notes.match(/(?:Contact|Phone):\s*([^\s·]+)/i);
+      const phoneMatch = notes.match(/(?:Contact|Phone):\s*(\+?\d[\d\s()-]{5,})/i);
       if (phoneMatch) {
-        if (!phone) phone = phoneMatch[1];
-        notes = notes.replace(/(?:Contact|Phone):\s*[^\s·]+\s*·?\s*/i, '');
+        if (!phone) phone = phoneMatch[1].trim();
+        notes = notes.replace(/(?:Contact|Phone):\s*\+?\d[\d\s()-]{5,}/i, '');
       }
       const emailMatch = notes.match(/\(([^)]+@[^)]+)\)/i);
       if (emailMatch) {
         if (!email) email = emailMatch[1];
         notes = notes.replace(/\([^)]+@[^)]+\)\s*·?\s*/i, '');
       }
-      notes = notes.replace(/^[·\s\-,]+|[·\s\-,]+$/g, '').trim();
+      notes = notes.replace(/^\+?\d[\d\s-]{6,}$/, '').replace(/^[·\s\-,]+|[·\s\-,]+$/g, '').trim();
       if (!notes) notes = 'Site inspection';
 
+      const when = String(v.scheduledAt || 'TBD');
+      const parts = when.includes('T') ? when.split('T') : [when, ''];
+      const dateLabel = parts[0] && parts[0] !== 'TBD' ? UI.fmtDateShort(parts[0]) : 'TBD';
+      const timeLabel = parts[1] ? parts[1].replace('Z', '').slice(0, 5) : '';
+
       return `<tr>
-        <td class="ref" title="${UI.escapeHtml(v.id || '')}"><b>${UI.escapeHtml(displayRef)}</b></td>
+        <td class="ref nowrap"><b>${UI.escapeHtml(displayRef)}</b></td>
         <td>
-          <b>${UI.escapeHtml(v.assetRef || 'Asset')}</b>
-          ${asset ? `<button class="btn small" style="margin-left:6px" onclick="AdminPortal.openAsset('${asset.id}')">View</button>` : ''}
+          ${asset
+            ? `<button class="linkref" type="button" onclick="AdminPortal.openAsset('${asset.id}')" title="Open asset record">${UI.escapeHtml(v.assetRef || asset.ref || 'Asset')}</button>`
+            : `<b>${UI.escapeHtml(v.assetRef || 'Asset')}</b>`}
+          ${asset ? `<span class="sub">${UI.escapeHtml(asset.assetType || asset.title || '')}</span>` : ''}
         </td>
         <td>
           <b>${UI.escapeHtml(v.buyer || 'Prospective Purchaser')}</b>
-          ${ghanaCard ? `<br><span style="font-size:11px;color:var(--text-2);font-family:monospace">${UI.escapeHtml(ghanaCard)}</span>` : ''}
+          ${ghanaCard ? `<span class="sub mono">${UI.escapeHtml(ghanaCard)}</span>` : ''}
         </td>
         <td>
-          ${phone ? `<a href="tel:${UI.escapeHtml(phone)}" style="font-weight:600">${UI.escapeHtml(phone)}</a>` : '<span style="color:var(--text-2)">-</span>'}
-          ${email ? `<br><a href="mailto:${UI.escapeHtml(email)}" style="font-size:11px;color:var(--text-2)">${UI.escapeHtml(email)}</a>` : ''}
+          ${phone ? `<a class="cell-link" href="tel:${UI.escapeHtml(phone)}">${UI.escapeHtml(phone)}</a>` : '<span class="sub">-</span>'}
+          ${email ? `<span class="sub"><a href="mailto:${UI.escapeHtml(email)}">${UI.escapeHtml(email)}</a></span>` : ''}
         </td>
-        <td><b>${UI.escapeHtml(v.scheduledAt || 'TBD')}</b></td>
-        <td style="max-width:280px">${UI.escapeHtml(notes)}</td>
+        <td class="nowrap">
+          <b>${UI.escapeHtml(dateLabel)}</b>
+          ${timeLabel ? `<span class="sub mono">${UI.escapeHtml(timeLabel)} GMT</span>` : ''}
+        </td>
+        <td class="cell-msg">${UI.escapeHtml(notes)}</td>
         <td>${UI.badge(v.status || 'Requested')}</td>
-        <td style="text-align:right;white-space:nowrap">
-          ${v.status === 'Requested' ? `<button class="btn small primary" onclick="AdminPortal.confirmViewingScheduled('${v.id}')">Confirm Escort</button>` : '<span style="font-size:11px;color:var(--text-2);margin-right:6px">Scheduled</span>'}
-          <button class="btn small danger" style="margin-left:6px" onclick="AdminPortal.deleteViewing('${v.id}')" title="Delete viewing request">Delete</button>
+        <td>
+          <div class="row-actions">
+            ${v.status === 'Requested'
+              ? `<button class="btn small primary" type="button" onclick="AdminPortal.confirmViewingScheduled('${v.id}')" title="Confirm security escort">Confirm</button>`
+              : '<span class="row-done">Scheduled</span>'}
+            <button class="btn small icon danger-ghost" type="button" onclick="AdminPortal.deleteViewing('${v.id}')" title="Delete viewing request" aria-label="Delete viewing request">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg>
+            </button>
+          </div>
         </td>
       </tr>`;
     }).join('');
 
     return `
       <div class="page-head">
-        <h1>Marketplace Enquiries &amp; Viewing Requests</h1>
-        <span class="crumb">${leads.length} total enquiries &middot; ${viewings.length} site viewings</span>
+        <h1>Enquiries &amp; viewings.</h1>
+        <span class="crumb">${leads.length} enquiries &middot; ${viewings.length} viewing requests</span>
       </div>
 
-      <div class="kpis" style="margin-bottom:16px">
+      <div class="kpis kpis-4">
         <div class="kpi">
-          <div class="k">Buyer Enquiries</div>
+          <div class="k">Buyer enquiries</div>
           <div class="v">${leads.length}</div>
           <div class="d">Marketplace leads</div>
         </div>
-        <div class="kpi ${newLeadsCount ? 'warn' : 'ok'}">
-          <div class="k">New / Uncontacted</div>
+        <div class="kpi ${newLeadsCount ? 'alert' : 'ok'}">
+          <div class="k">New / uncontacted</div>
           <div class="v">${newLeadsCount}</div>
           <div class="d">Awaiting officer reply</div>
         </div>
         <div class="kpi">
-          <div class="k">Viewing Appointments</div>
+          <div class="k">Viewing appointments</div>
           <div class="v">${viewings.length}</div>
           <div class="d">Supervised site visits</div>
         </div>
-        <div class="kpi ${requestedViewingsCount ? 'warn' : 'ok'}">
-          <div class="k">Pending Escort</div>
+        <div class="kpi ${requestedViewingsCount ? 'alert' : 'ok'}">
+          <div class="k">Pending escort</div>
           <div class="v">${requestedViewingsCount}</div>
           <div class="d">Requires security clearance</div>
         </div>
       </div>
 
-      <div class="group" style="margin-bottom:18px">
-        <div class="caption">
-          Marketplace Buyer Enquiries
+      <div class="group">
+        <div class="gridtoolbar">
+          <strong>Buyer enquiries</strong>
+          <span class="pill-count">${leads.length} records</span>
+          <span class="spacer"></span>
+          ${newLeadsCount ? `<span class="badge alert">${newLeadsCount} new</span>` : ''}
         </div>
-        <div class="gridwrap">
-          <table class="grid">
-            <thead>
-              <tr>
-                <th>Ref</th>
-                <th>Asset</th>
-                <th>Buyer Name</th>
-                <th>Contact</th>
-                <th>Message / Questions</th>
-                <th>Submitted</th>
-                <th>Status</th>
-                <th style="text-align:right">Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${leadRows || '<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--text-2)">No buyer enquiries received yet.</td></tr>'}
-            </tbody>
-          </table>
-        </div>
+        <table class="grid enq-table">
+          <colgroup>
+            <col style="width:112px">
+            <col style="width:196px">
+            <col style="width:150px">
+            <col style="width:184px">
+            <col>
+            <col style="width:96px">
+            <col style="width:104px">
+            <col style="width:156px">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Ref</th>
+              <th>Asset</th>
+              <th>Buyer</th>
+              <th>Contact</th>
+              <th>Message</th>
+              <th>Received</th>
+              <th>Status</th>
+              <th style="text-align:right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${leadRows || '<tr><td colspan="8" class="table-empty">No buyer enquiries received yet.</td></tr>'}
+          </tbody>
+        </table>
       </div>
 
       <div class="group">
-        <div class="caption">
-          Supervised Site Viewing Appointments
+        <div class="gridtoolbar">
+          <strong>Supervised site viewings</strong>
+          <span class="pill-count">${viewings.length} scheduled requests</span>
+          <span class="spacer"></span>
+          ${requestedViewingsCount ? `<span class="badge alert">${requestedViewingsCount} awaiting escort</span>` : ''}
         </div>
-        <div class="gridwrap">
-          <table class="grid">
-            <thead>
-              <tr>
-                <th>Viewing Ref</th>
-                <th>Asset</th>
-                <th>Buyer Name</th>
-                <th>Phone</th>
-                <th>Scheduled Date / Time</th>
-                <th>Notes / Requirements</th>
-                <th>Status</th>
-                <th style="text-align:right">Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${viewingRows || '<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--text-2)">No viewing appointments requested yet.</td></tr>'}
-            </tbody>
-          </table>
-        </div>
+        <table class="grid enq-table">
+          <colgroup>
+            <col style="width:108px">
+            <col style="width:190px">
+            <col style="width:190px">
+            <col style="width:150px">
+            <col style="width:120px">
+            <col>
+            <col style="width:104px">
+            <col style="width:156px">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Viewing ref</th>
+              <th>Asset</th>
+              <th>Buyer</th>
+              <th>Contact</th>
+              <th>Scheduled</th>
+              <th>Notes</th>
+              <th>Status</th>
+              <th style="text-align:right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${viewingRows || '<tr><td colspan="8" class="table-empty">No viewing appointments requested yet.</td></tr>'}
+          </tbody>
+        </table>
       </div>
     `;
   },
@@ -5789,17 +5836,17 @@ const AdminPortal = {
         ghanaCard = gcMatch[1];
         notes = notes.replace(/Ghana Card:\s*[A-Z0-9-]+\s*·?\s*/i, '');
       }
-      const phoneMatch = notes.match(/(?:Contact|Phone):\s*([^\s·]+)/i);
+      const phoneMatch = notes.match(/(?:Contact|Phone):\s*(\+?\d[\d\s()-]{5,})/i);
       if (phoneMatch) {
-        if (!phone) phone = phoneMatch[1];
-        notes = notes.replace(/(?:Contact|Phone):\s*[^\s·]+\s*·?\s*/i, '');
+        if (!phone) phone = phoneMatch[1].trim();
+        notes = notes.replace(/(?:Contact|Phone):\s*\+?\d[\d\s()-]{5,}/i, '');
       }
       const emailMatch = notes.match(/\(([^)]+@[^)]+)\)/i);
       if (emailMatch) {
         if (!email) email = emailMatch[1];
         notes = notes.replace(/\([^)]+@[^)]+\)\s*·?\s*/i, '');
       }
-      notes = notes.trim().replace(/^\+?\d[\d\s-]{6,}$/, '').replace(/^[·\s\-,]+|[·\s\-,]+$/g, '').trim();
+      notes = notes.replace(/^[·\s\-,–—]+|[·\s\-,–—]+$/g, '').replace(/^\d[\d\s-]{6,}$/, '').replace(/^[·\s\-,–—]+|[·\s\-,–—]+$/g, '').trim();
       if (!notes) notes = 'Site inspection';
 
       const when = String(v.scheduledAt || 'TBD');

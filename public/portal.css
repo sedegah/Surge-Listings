@@ -6,29 +6,29 @@
    ============================================================ */
 
 :root{
-  --navy:#0B1B3A;
-  --navy-2:#11254D;
-  --navy-3:#34476E;
-  --accent:#D91B2A;
-  --ink:#0B1B3A;
-  --muted:#4A5878;
-  --pale:#C7D3EA;
-  --pale-2:#9FB0D0;
+  --navy:#0B3C75;
+  --navy-2:#092F5C;
+  --navy-3:#2C5C96;
+  --accent:#B3262E;
+  --ink:#1F1F1F;
+  --muted:#5A5A5A;
+  --pale:#D6E2F1;
+  --pale-2:#8FBBEA;
   --paper:#FFFFFF;
-  --paper-2:#EAF0FA;
-  --paper-3:#F7F9FC;
-  --line:#0B1B3A;
-  --line-soft:#D8DEE8;
+  --paper-2:#EEF3F9;
+  --paper-3:#F8FAFC;
+  --line:#0B3C75;
+  --line-soft:#D5DCE4;
   --sans:'Space Grotesk','Segoe UI',Arial,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
   --pad:35px;
 
   /* re-point legacy portal tokens */
-  --blue:#0B1B3A; --blue-hover:#11254D; --red:#D91B2A;
-  --panel:#FFFFFF; --win-bg:#FFFFFF; --border:#0B1B3A;
-  --text:#0B1B3A; --text-2:#4A5878; --focus:#D91B2A;
-  --badge-grey-bg:#EAF0FA; --badge-grey-fg:#4A5878;
-  --success:#1B6B3A; --warning:#8A6100; --info:#0B1B3A;
+  --blue:#0B3C75; --blue-hover:#092F5C; --red:#B3262E;
+  --panel:#FFFFFF; --win-bg:#FFFFFF; --border:#0B3C75;
+  --text:#1F1F1F; --text-2:#5A5A5A; --focus:#0B3C75;
+  --badge-grey-bg:#EEF3F9; --badge-grey-fg:#4A5878;
+  --success:#1E7B34; --warning:#9A6700; --info:#0B3C75;
 }
 
 html,body{background:#fff}
@@ -298,9 +298,9 @@ h1,h2,h3,h4{letter-spacing:-.03em}
 }
 .btn:hover{background:var(--paper-2);border-color:var(--line)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.primary:hover{background:#B51422;border-color:#B51422}
+.btn.primary:hover{background:#8C1D24;border-color:#8C1D24}
 .btn.danger{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.danger:hover{background:#B51422;border-color:#B51422}
+.btn.danger:hover{background:#8C1D24;border-color:#8C1D24}
 .btn.success{background:var(--navy);border-color:var(--navy);color:#fff}
 .btn.success:hover{background:var(--navy-2);border-color:var(--navy-2)}
 .btn.small{min-height:28px;padding:4px 9px;font-size:11.5px}
@@ -314,7 +314,7 @@ h1,h2,h3,h4{letter-spacing:-.03em}
   border-radius:0;padding:16px 17.5px;cursor:pointer;transition:box-shadow .12s ease;
 }
 .kpi:hover{box-shadow:5.5px 5.5px 0 rgba(11,27,58,.9)}
-.kpi.ok{border-top-color:var(--ok,#1B6B3A)}
+.kpi.ok{border-top-color:var(--ok,#1E7B34)}
 .kpi.warn{border-top-color:var(--warning)}
 .kpi.alert{border-top-color:var(--accent)}
 .kpi .k{
@@ -422,7 +422,7 @@ table.grid td .sub{font-size:10.5px;color:var(--muted);margin-top:2px}
 .banner.red{border-color:var(--accent);background:#FDF0F1;color:#8A1018}
 .banner.amber{border-color:var(--warning);background:#FCF6E8;color:#6B4800}
 .banner.info{border-color:var(--navy);background:var(--paper-2);color:var(--navy)}
-.banner.success{border-color:#1B6B3A;background:#EDF7F0;color:#14532B}
+.banner.success{border-color:#1E7B34;background:#EDF7F0;color:#14532B}
 
 /* ---------- Inner tabs ---------- */
 .tabs-inner{
@@ -441,7 +441,7 @@ table.grid td .sub{font-size:10.5px;color:var(--muted);margin-top:2px}
   font-family:var(--mono);font-size:9.5px;padding:2px 6px;border-radius:0;margin-left:7px;
 }
 .tab-inner.active .pill{background:var(--navy);color:#fff}
-.tab-inner .pill.ok{background:#E4F2E8;color:#1B6B3A}
+.tab-inner .pill.ok{background:#E4F2E8;color:#1E7B34}
 .tab-inner .pill.alert{background:var(--accent);color:#fff}
 
 /* ---------- Lists, timelines, rows ---------- */
@@ -472,7 +472,7 @@ table.grid td .sub{font-size:10.5px;color:var(--muted);margin-top:2px}
   background:var(--navy);border:0;
   box-shadow:0 0 0 4.5px #fff;
 }
-.timeline li .dot.green{background:#1B6B3A}
+.timeline li .dot.green{background:#1E7B34}
 .timeline li .dot.red{background:var(--accent)}
 .timeline li .dot.amber{background:var(--warning)}
 .timeline li .tl-when{
@@ -546,7 +546,7 @@ table.grid td .sub{font-size:10.5px;color:var(--muted);margin-top:2px}
 /* ---------- Scrollbars ---------- */
 ::-webkit-scrollbar{width:10.5px;height:10.5px}
 ::-webkit-scrollbar-track{background:var(--paper-3)}
-::-webkit-scrollbar-thumb{background:#9FB0D0;border:3px solid var(--paper-3);border-radius:0}
+::-webkit-scrollbar-thumb{background:#8FBBEA;border:3px solid var(--paper-3);border-radius:0}
 ::-webkit-scrollbar-thumb:hover{background:var(--navy)}
 
 /* ---------- Boot / loading screen ---------- */

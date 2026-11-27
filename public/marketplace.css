@@ -2,36 +2,36 @@
    SURGE LISTINGS · DESIGN SYSTEM
    Editorial-brutalist marketplace theme.
    Flat surfaces, 2px rules, square corners, oversized display type,
-   navy #0B1B3A ground with a single signal red #D91B2A.
+   navy #0B3C75 ground with a single signal red #B3262E.
    ============================================================ */
 
 :root{
-  --navy:#0B1B3A;
-  --navy-2:#11254D;
-  --navy-3:#34476E;
-  --accent:#D91B2A;
+  --navy:#0B3C75;
+  --navy-2:#092F5C;
+  --navy-3:#2C5C96;
+  --accent:#B3262E;
   --accent-ink:#FFFFFF;
-  --ink:#0B1B3A;
-  --muted:#4A5878;
-  --pale:#C7D3EA;
-  --pale-2:#9FB0D0;
+  --ink:#1F1F1F;
+  --muted:#5A5A5A;
+  --pale:#D6E2F1;
+  --pale-2:#8FBBEA;
   --paper:#FFFFFF;
-  --paper-2:#EAF0FA;
-  --paper-3:#F7F9FC;
-  --line:#0B1B3A;
-  --line-soft:#D8DEE8;
-  --danger:#D91B2A;
-  --warning:#8A6100;
-  --ok:#1B6B3A;
+  --paper-2:#EEF3F9;
+  --paper-3:#F8FAFC;
+  --line:#0B3C75;
+  --line-soft:#D5DCE4;
+  --danger:#B3262E;
+  --warning:#9A6700;
+  --ok:#1E7B34;
 
   --sans:'Space Grotesk','Segoe UI',Arial,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;
 
   /* Legacy aliases kept so inline styles and older markup keep working */
-  --blue:#0B1B3A;
-  --blue-hover:#11254D;
-  --red:#D91B2A;
-  --text:#0B1B3A;
+  --blue:#0B3C75;
+  --blue-hover:#092F5C;
+  --red:#B3262E;
+  --text:#0B3C75;
   --text-2:#4A5878;
   --font:'Space Grotesk','Segoe UI',Arial,sans-serif;
   --serif:'Space Grotesk',Arial,sans-serif;
@@ -81,7 +81,7 @@ h1,h2,h3,h4{margin:0;font-family:var(--sans);letter-spacing:-.03em;line-height:1
 }
 .btn:hover{background:var(--paper-2)}
 .btn.p,.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn.p:hover,.btn.primary:hover{background:#B51422;border-color:#B51422}
+.btn.p:hover,.btn.primary:hover{background:#8C1D24;border-color:#8C1D24}
 .btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
 .btn.navy:hover{background:var(--navy-2);border-color:var(--navy-2)}
 .btn.ghost-dark{background:transparent;border-color:#fff;color:#fff}
@@ -98,7 +98,7 @@ h1,h2,h3,h4{margin:0;font-family:var(--sans);letter-spacing:-.03em;line-height:1
   font:700 13px/1 var(--sans);
   cursor:pointer;white-space:nowrap;
 }
-.cta:hover{background:#B51422}
+.cta:hover{background:#8C1D24}
 
 /* ---------- Header ---------- */
 .hdr{
@@ -199,7 +199,7 @@ svg.i{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke
   border:0;background:transparent;font:14px var(--sans);color:var(--ink);
   width:100%;height:26.5px;outline:0;
 }
-.fld input::placeholder{color:#8695AE}
+.fld input::placeholder{color:#8A94A6}
 .fld:focus-within{background:var(--paper-2)}
 .fld-dd{position:relative}
 .fld-dd.dd-open .fld-lbl{color:var(--accent)}
@@ -271,7 +271,7 @@ svg.i{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke
   display:flex;align-items:center;justify-content:center;overflow:hidden;
 }
 .img img{width:100%;height:100%;object-fit:cover;display:block}
-.img svg.ph{width:49.5px;height:49.5px;stroke:#5B6E93;fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.img svg.ph{width:49.5px;height:49.5px;stroke:#8A9AA9;fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
 .card .img .ref{
   position:absolute;left:14px;bottom:14px;
   background:var(--navy);border:0;border-radius:0;padding:5.5px 9px;
@@ -312,7 +312,7 @@ svg.i{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke
   min-height:38.5px;padding:0 17.5px;border-radius:0;
   font:700 13px var(--sans);cursor:pointer;white-space:nowrap;
 }
-.card .view-btn:hover{background:#B51422}
+.card .view-btn:hover{background:#8C1D24}
 .grid.list{grid-template-columns:1fr}
 .grid.list .card{flex-direction:row}
 .grid.list .img{width:281.5px;flex:0 0 281.5px;aspect-ratio:auto;min-height:185px}
@@ -336,7 +336,7 @@ svg.i{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke
   font-size:clamp(33.5px,5.6vw,74px);line-height:.9;letter-spacing:-.04em;
 }
 .band .btn{background:var(--navy);border-color:var(--navy);color:#fff}
-.band .btn:hover{background:#06122A;border-color:#06122A}
+.band .btn:hover{background:#07244A;border-color:#07244A}
 .band.dark{background:var(--navy)}
 .band .band-copy{display:flex;flex-direction:column;gap:9px;max-width:669px}
 .band p{margin:0;font-size:16px;color:rgba(255,255,255,.86)}
@@ -360,7 +360,7 @@ svg.i{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .dgrid{display:grid;grid-template-columns:1.45fr 1fr;gap:35px;align-items:start}
 .gal{border:2px solid var(--line);overflow:hidden;background:var(--navy-2)}
 .gal .img{position:relative;aspect-ratio:auto;height:min(457.5px,54vw);background:var(--navy-2)}
-.gal .img svg.ph{width:67px;height:67px;stroke:#5B6E93}
+.gal .img svg.ph{width:67px;height:67px;stroke:#8A9AA9}
 .gal .gal-fs-btn{
   position:absolute;right:10.5px;bottom:10.5px;display:inline-flex;align-items:center;gap:7px;
   background:rgba(11,27,58,.86);border:2px solid #fff;color:#fff;
@@ -673,7 +673,7 @@ details p{margin:0;padding:0 4px 21px;font-size:15px;line-height:1.6;color:var(-
 .surge-modal-body .field .ctl textarea,.field .ctl textarea{min-height:84.5px;resize:vertical}
 .surge-modal-body .field .ctl input::placeholder,
 .surge-modal-body .field .ctl textarea::placeholder,
-.field .ctl input::placeholder,.field .ctl textarea::placeholder{color:#8695AE}
+.field .ctl input::placeholder,.field .ctl textarea::placeholder{color:#8A94A6}
 .surge-modal-body .row2,.row2{display:grid;grid-template-columns:1fr 1fr;gap:12.5px}
 .surge-modal-footer .btn{border-radius:0}
 
