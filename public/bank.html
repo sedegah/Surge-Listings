@@ -59,28 +59,31 @@ body[data-portal="bank"]:not(.auth-ready) > :not(#portal-auth-status) { visibili
   <!-- BANK PORTAL -->
   <section class="app active" id="app-bank">
     <div class="window">
-      <div class="menubar">
-        <span class="app-title"><span class="sq"></span>Surge Solutions</span>
-        <span class="menu-spacer"></span>
-        <span class="menu-env">BANK PORTAL</span>
-      </div>
-      <div class="toolbar">
-        <button class="tbtn" onclick="BankPortal.newAsset()"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New</button>
-        <button class="tbtn" onclick="BankPortal.saveCurrent()"><svg class="ico" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v6h7V4"/><path d="M8 20v-6h8v6"/></svg>Save</button>
-        <span class="tsep"></span>
-        <button class="tbtn" onclick="BankPortal.submitCurrent()"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6z"/></svg>Submit for Review</button>
-        <span class="tsep"></span>
-        <button class="tbtn" onclick="UI.exportPDF()"><svg class="ico" viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="1"/><path d="M7 17h10v4H7z"/></svg>Print</button>
-        <button class="tbtn" onclick="UI.exportExcel('assets')"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M5 20h14"/></svg>Export</button>
-        <span class="tsep"></span>
-        <span style="font-size:11.5px;color:var(--text-2);font-weight:600;display:inline-flex;align-items:center;gap:4px">
-          Branch:
-          <select id="bank-branch-select" style="height:24px;font-size:11.5px;padding:1px 6px;border:1px solid var(--border);border-radius:2px" onchange="BankPortal.switchBranch(this.value)">
-            <option value="">All Branches</option>
-          </select>
-        </span>
-        <span class="tsep"></span>
-      </div>
+      <header class="appbar">
+        <div class="appbar-id">
+          <span class="sq" aria-hidden="true"></span>
+          <span class="appbar-title">Surge Solutions</span>
+          <span class="appbar-tag">Bank Portal</span>
+        </div>
+        <div class="appbar-actions" role="toolbar" aria-label="Asset submission actions">
+          <button class="tbtn" onclick="BankPortal.newAsset()"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New</button>
+          <button class="tbtn" onclick="BankPortal.saveCurrent()"><svg class="ico" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v6h7V4"/><path d="M8 20v-6h8v6"/></svg>Save</button>
+          <span class="tbar-sep" aria-hidden="true"></span>
+          <button class="tbtn" onclick="BankPortal.submitCurrent()"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6z"/></svg>Submit for Review</button>
+          <span class="tbar-sep" aria-hidden="true"></span>
+          <button class="tbtn" onclick="UI.exportPDF()"><svg class="ico" viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="1"/><path d="M7 17h10v4H7z"/></svg>Print</button>
+          <button class="tbtn" onclick="UI.exportExcel('assets')"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M5 20h14"/></svg>Export</button>
+        </div>
+        <div class="appbar-meta">
+          <label class="branch-pick" for="bank-branch-select">
+            <span>Branch</span>
+            <select id="bank-branch-select" onchange="BankPortal.switchBranch(this.value)">
+              <option value="">All Branches</option>
+            </select>
+          </label>
+          <span class="env-chip">Partner Desk</span>
+        </div>
+      </header>
       <div class="mainrow">
         <nav class="navpane" id="bank-nav">
           <div class="navitem active" data-view="dashboard"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard</div>
