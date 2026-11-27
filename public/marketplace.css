@@ -258,7 +258,7 @@ svg.i{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .view button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 
 /* ---------- Asset cards ---------- */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(281.5px,1fr));gap:21px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:21px}
 .card{
   background:#fff;border:2px solid var(--line);border-radius:0;
   overflow:hidden;cursor:pointer;display:flex;flex-direction:column;
